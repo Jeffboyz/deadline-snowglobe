@@ -1,0 +1,130 @@
+== UNIT TESTS 2026-12-30T15:54:03Z ==
+test_headline_is_most_urgent_next_action (test_app.BriefTest.test_headline_is_most_urgent_next_action) ... ok
+test_invalid_username_never_calls_network (test_app.GithubSummaryTest.test_invalid_username_never_calls_network) ... ok
+test_sorts_by_pushed_and_counts_issues (test_app.GithubSummaryTest.test_sorts_by_pushed_and_counts_issues) ... ok
+test_missing_proof_raises_score (test_app.UrgencyTest.test_missing_proof_raises_score) ... ok
+test_next_action_names_first_gap (test_app.UrgencyTest.test_next_action_names_first_gap) ... ok
+test_overdue_is_max (test_app.UrgencyTest.test_overdue_is_max) ... ok
+test_proof_complete_due_soon_says_submit (test_app.UrgencyTest.test_proof_complete_due_soon_says_submit) ... ok
+test_accepts_wib_deadline (test_app.ValidationTest.test_accepts_wib_deadline) ... ok
+test_rejects_bad_deadline_and_non_url_proof (test_app.ValidationTest.test_rejects_bad_deadline_and_non_url_proof) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+unittest_exit=0
+
+== LIVE SMOKE: server + real GitHub public API (dev-public mode) ==
+Deadline Snowglobe on 0.0.0.0:18099 mode=dev-public db=/tmp/snowglobe-smoke.db
+-- /health
+{
+  "ok": true,
+  "agent": "Deadline Snowglobe",
+  "mode": "dev-public"
+}
+-- POST valid task
+{
+  "id": 2,
+  "title": "Cyberwave Typeform submit",
+  "deadline": "2027-01-08T18:29:00+00:00",
+  "proof_repo": "https://github.com/Jeffboyz",
+  "proof_demo": "",
+  "proof_test": ""
+}
+-- POST malicious proof (must 400)
+{
+  "error": "proof_repo must be an http(s) URL"
+} http=400
+-- /api/brief?github=Jeffboyz (real data)
+{
+  "agent": "Deadline Snowglobe",
+  "generated_at": "2026-12-30T15:54:05.938370+00:00",
+  "connector_mode": "dev-public",
+  "headline": "Add the missing proof for 'Fly.io Hack-mas submission (this agent)': public code repo link.",
+  "counts": {
+    "open": 2,
+    "overdue": 0,
+    "due_24h": 0,
+    "proof_complete": 0
+  },
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Fly.io Hack-mas submission (this agent)",
+      "deadline": "2027-01-02T07:59:00+00:00",
+      "proof_repo": "",
+      "proof_demo": "",
+      "proof_test": "",
+      "status": "open",
+      "created_at": "2026-12-30T15:54:03.257982+00:00",
+      "score": 79,
+      "hours_left": 64.1,
+      "band": "this-week",
+      "proof_gaps": [
+        "public code repo link",
+        "live demo link",
+        "real test / video / tx proof"
+      ],
+      "next_action": "Add the missing proof for 'Fly.io Hack-mas submission (this agent)': public code repo link."
+    },
+    {
+      "id": 2,
+      "title": "Cyberwave Typeform submit",
+      "deadline": "2027-01-08T18:29:00+00:00",
+      "proof_repo": "https://github.com/Jeffboyz",
+      "proof_demo": "",
+      "proof_test": "",
+      "status": "open",
+      "created_at": "2026-12-30T15:54:04.209492+00:00",
+      "score": 26,
+      "hours_left": 218.6,
+      "band": "later",
+      "proof_gaps": [
+        "live demo link",
+        "real test / video / tx proof"
+      ],
+      "next_action": "Add the missing proof for 'Cyberwave Typeform submit': live demo link."
+    }
+  ],
+  "github": {
+    "mode": "dev-public",
+    "user": "Jeffboyz",
+    "repo_count_returned": 26,
+    "recent": [
+      {
+        "name": "shelfsentinel-cyberwave",
+        "pushed_at": "2026-12-29T13:12:04Z",
+        "open_issues": 0,
+        "url": "https://github.com/Jeffboyz/shelfsentinel-cyberwave"
+      },
+      {
+        "name": "orbitpulse-stellar",
+        "pushed_at": "2026-12-28T14:12:05Z",
+        "open_issues": 0,
+        "url": "https://github.com/Jeffboyz/orbitpulse-stellar"
+      },
+      {
+        "name": "breathgate-presage",
+        "pushed_at": "2026-12-28T00:09:20Z",
+        "open_issues": 0,
+        "url": "https://github.com/Jeffboyz/breathgate-presage"
+      },
+      {
+        "name": "fibertagih-fiber",
+        "pushed_at": "2026-12-18T22:12:03Z",
+        "open_issues": 0,
+        "url": "https://github.com/Jeffboyz/fibertagih-fiber"
+      },
+      {
+        "name": "truesplit-precision",
+        "pushed_at": "2026-12-18T18:17:21Z",
+        "open_issues": 0,
+    
+-- / (first lines)
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deadline Snowglobe</title><style>
+body{font-family:system-ui,sans-serif;margin:0;background:#0b1d33;color:#eef6ff}
+main{max-width:760px;margin:auto;padding:24px}
+smoke_done
